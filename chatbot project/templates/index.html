@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AI Support Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="layout">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <h2 class="logo">🤖 AI Chat</h2>
+
+        <nav>
+            <button onclick="showHome()">🏠 Home</button>
+            <button onclick="showChat()">💬 Chat</button>
+            <button onclick="loadHistory()">🕘 History</button>
+        </nav>
+
+        <div class="history-panel" id="history"></div>
+    </aside>
+
+    <!-- Main Area -->
+    <main class="main">
+
+        <!-- Top Navbar -->
+        <header class="topbar">
+            <h3 id="page-title">Home</h3>
+        </header>
+
+        <!-- HOME PAGE -->
+        <section id="home" class="page active">
+            <h1>Welcome to AI Support</h1>
+            <p>Get started by choosing an option below</p>
+
+            <div class="cards">
+                <div class="card" onclick="sendQuick('How to reset password?')">
+                    🔐 Reset Password
+                </div>
+                <div class="card" onclick="sendQuick('I have a login issue')">
+                    🚪 Login Issue
+                </div>
+                <div class="card" onclick="sendQuick('Contact customer support')">
+                    📞 Contact Support
+                </div>
+                <div class="card" onclick="sendQuick('What can this assistant do?')">
+                    🤖 About Assistant
+                </div>
+            </div>
+        </section>
+
+        <!-- CHAT PAGE -->
+        <section id="chat-page" class="page">
+            <div class="chat-box" id="chat">
+                <div class="bot-msg">
+                    👋 Hi! How can I help you today?
+                </div>
+            </div>
+
+            <div id="suggestions" class="suggestions"></div>
+
+            <div class="chat-input">
+                <input id="msg" placeholder="Ask something..." />
+                <button onclick="send()">Send</button>
+            </div>
+        </section>
+
+    </main>
+</div>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
